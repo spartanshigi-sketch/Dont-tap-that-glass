@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icona piccola per le notifiche (bianca, monocromatica) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3.5,7 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z M3.5,12 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z M3.5,17 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z M9,6 H20 V8 H9 Z M9,11 H18 V13 H9 Z M9,16 H15 V18 H9 Z" />
+</vector>
