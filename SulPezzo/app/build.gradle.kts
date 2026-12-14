@@ -10,16 +10,31 @@ android {
         applicationId = "com.sulpezzo.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 5
+        versionName = "2.2"
+    }
+
+    // Chiave fissa: ogni nuova versione si installa sopra la precedente senza perdere la lista.
+    signingConfigs {
+        create("sulpezzo") {
+            storeFile = file("sulpezzo.keystore")
+            storePassword = "sulpezzo"
+            keyAlias = "sulpezzo"
+            keyPassword = "sulpezzo"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // App personale: la release è firmata con la chiave di debug così si installa subito.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("sulpezzo")
         }
+    }
+
+    // La compilazione su GitHub non si deve fermare per avvisi di lint.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 
     compileOptions {

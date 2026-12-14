@@ -13,6 +13,13 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Promemoria puntuali (se l'utente lo consente, altrimenti approssimati) -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Reminder all'ora esatta (Android 13+). Va bene per un'app installata a mano;
+         sul Play Store questo permesso è riservato a sveglie e calendari. -->
+    <uses-permission
+        android:name="android.permission.USE_EXACT_ALARM"
+        tools:ignore="ExactAlarm" />
+    <!-- Modalità super aggressiva: vibrazione insieme alla sirena -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Chiedere di non essere ucciso dall'ottimizzazione batteria -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- Modalità aggressiva: sapere quale app è in primo piano -->
@@ -63,11 +70,21 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
 
         <receiver
             android:name=".ReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".UserReminderReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".Focus$Receiver"
             android:exported="false" />
 
     </application>
